@@ -1,67 +1,27 @@
-🚀 Career Portal Backend
+# 📇 Job Portal Backend
 
-A secure microservices-based backend for managing career portal operations.It provides user authentication with JWT & OAuth, job postings, candidate applications, notifications, and analytics. Built with Spring Boot, Spring Cloud, and PostgreSQL, it follows a modular and scalable architecture.
+A secure CRUD-based backend to manage job listings and user profiles efficiently.
+This system includes **user authentication with Login & OAuth**, a **DAO layer** for database operations, and features to **add, update, view, and delete contacts**.
 
-🚀 Features
+---
 
-🔐 User Authentication
+## 🚀 Features
 
-Login with username/password
+- 🔐 **User Authentication**  
+  - User authentication with Login & OAuth
+  - Job listing management with Add, Update, View & Delete
+  - User profile management with Add, Update, View & Delete
+  - Database interaction with DAO layer
+  - Role-based access control & secure backend architecture
+---
 
-OAuth2 integration for secure access
+## 🛠 Tech Stack
 
-Role-based access control (Admin / Recruiter / Candidate)
+- **Backend:** Java / Spring Boot  
+- **Authentication:** OAuth2, Spring Security  
+- **Database:** PostgreSQL (via DAO layer)  
+- **Build Tool:** Maven  
+- **Frontend (optional):** Thymeleaf, HTML, CSS, JS
 
-💼 Job Management
 
-Create, update, delete, and list job postings
 
-Job categories and tags
-
-Search-enabled jobs
-
-📄 Application Management
-
-Submit applications for jobs
-
-Track application status
-
-Metadata for interviews and offers
-
-📢 Notifications
-
-Email & push notifications
-
-Event-driven (Kafka / RabbitMQ)
-
-🔎 Search Service
-
-Elasticsearch-powered job discovery
-
-📊 Analytics
-
-Job views, application tracking, conversion metrics
-
-⚡ Infrastructure Services
-
-API Gateway for routing requests
-
-Config Service for centralized configuration
-
-Discovery Service for service registration
-
-🛠 Tech Stack
-
-Backend: Java 17+, Spring Boot, Spring Cloud
-
-Authentication: Spring Security, JWT, OAuth2
-
-Database: PostgreSQL (per service), Redis (caching)
-
-Messaging: Kafka / RabbitMQ
-
-Search: Elasticsearch
-
-Deployment: Docker, Kubernetes
-
-Monitoring: Prometheus, Grafana, ELK stack
