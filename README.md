@@ -18,10 +18,9 @@ This system includes **user authentication with Login & OAuth**, a **DAO layer**
 ## 🛠 Tech Stack
 
 - **Backend:** Java / Spring Boot  
-- **Authentication:** OAuth2, Spring Security  
+- **Authentication:** Spring Security  
 - **Database:** PostgreSQL (via DAO layer)  
 - **Build Tool:** Maven  
-- **Frontend (optional):** Thymeleaf, HTML, CSS, JS
 
 
 
