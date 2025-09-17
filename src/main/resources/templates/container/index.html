@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Container</title>
+
+
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="main_container">
+        <div class="col-md-12">
+            <div class="right_col" role="main">
+                <div class="col-12">
+
+                    <!--Breadcrumps start-->
+                    <nav aria-label="breadcrumb"
+                         style="background-color: transparent; padding: 10px; border-radius: 8px;">
+                        <ol class="breadcrumb mb-0" style="background-color: transparent;">
+                            <li class="breadcrumb-item">
+                                <a href="/" style="color: #007bff; text-decoration: none;">Dashboard</a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page" style="color: #6c757d;">Container
+                            </li>
+                        </ol>
+                    </nav>
+                    <!--Breadcrumps ends-->
+
+                    <div class="x_panel">
+                        <div class="x_title ">
+                            <div class="d-flex align-items-center justify-content-between px-0">
+                                <div>
+                                    <h2><b>Container</b></h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="x_content">
+
+                            <div class="card shadow-sm border rounded p-4">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0"> 🚀 Load Posting</h4>
+                                    <button id="syncBtn" class="btn btn-primary" onclick="syncCareerData()">
+                                        <i class="fas fa-play" id="btnIcon"></i>
+                                        <span id="btnText">Run</span>
+                                    </button>
+                                </div>
+                                <div id="message" class="mt-2 text-info"></div>
+                            </div>
+
+                        </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block layout:fragment="script">
+
+    <script>
+        function syncCareerData() {
+            const btn = document.getElementById('syncBtn');
+            const btnText = document.getElementById('btnText');
+            const btnIcon = document.getElementById('btnIcon');
+            const message = document.getElementById('message');
+
+            btn.disabled = true;
+            btnIcon.className = "fas fa-spinner fa-spin";  // spinning icon
+            btnText.textContent = "Loading...";
+
+            message.textContent = "Syncing... Please wait.";
+
+            fetch('http://localhost:1234/employee/sync-career-data', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include'
+            })
+                .then(response => {
+                    if (response.ok) {
+                        return response.text();
+                    }
+                    throw new Error('Sync failed with status ' + response.status);
+                })
+                .then(data => {
+                    message.textContent = data;
+
+                    //message show time 3 second
+                    setTimeout(() => {
+                        message.textContent = "";
+                    }, 3000);
+                })
+                    .catch(error => {
+                    message.textContent = "Error: " + error.message;
+                })
+                .finally(() => {
+                    btn.disabled = false;
+                    btnIcon.className = "fas fa-play";  // back to normal
+                    btnText.textContent = "Run";
+                });
+        }
+    </script>
+
+</th:block>
+</body>
+</html>

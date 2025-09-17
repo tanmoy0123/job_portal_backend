@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Application Management</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="main_container">
+        <div class="col-md-12">
+            <div class="right_col" role="main">
+                <div class="col-12">
+
+                    <!--Breadcrumps start-->
+                    <nav aria-label="breadcrumb"
+                         style="background-color: transparent; padding: 10px; border-radius: 8px;">
+                        <ol class="breadcrumb mb-0" style="background-color: transparent;">
+                            <li class="breadcrumb-item">
+                                <a href="/" style="color: #007bff; text-decoration: none;">Dashboard</a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page" style="color: #6c757d;">Application
+                                Management
+                            </li>
+                        </ol>
+                    </nav>
+                    <!--Breadcrumps ends-->
+
+                    <div class="x_panel">
+
+                        <div class="x_title ">
+                            <div class="d-flex align-items-center justify-content-between px-0">
+                                <div>
+                                    <h2><b>Application Management</b></h2>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="x_content">
+                            <div class="row">
+                                <!--table-->
+                                <table id="datatable-buttons"
+                                       class="table table-striped table-hover align-middle text-center"
+                                       style="width:100%; border-radius: 12px; overflow: hidden;">
+                                    <thead class="table-primary text-dark">
+                                    <tr>
+                                        <th>S/L</th>
+                                        <th>Applicant career Id</th>
+                                        <th>Circular Number</th>
+                                        <th>Job Type</th>
+<!--                                        <th>Action</th>-->
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr th:each="applic, iterStat : ${applications}">
+                                        <td th:text="${iterStat.count}"></td>
+                                        <td th:text="${applic.careerId}"></td>
+                                        <td th:text="${applic.circularNumber}"></td>
+                                        <td th:text="${applic.jobType}"></td>
+<!--                                        <td>view</td>-->
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block layout:fragment="script">
+
+</th:block>
+</body>
+</html>

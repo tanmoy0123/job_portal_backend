@@ -1,0 +1,86 @@
+<!-- fragments/header.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<div th:fragment="header" class="top_nav ">
+
+    <div class="nav_menu" >
+        <div class="nav toggle">
+            <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+        </div>
+        <nav class="nav navbar-nav">
+            <ul class="navbar-right">
+                <li class="nav-item dropdown open">
+
+                    <a href="javascript:" class="user-profile me-2" data-toggle="dropdown" aria-expanded="false">
+                        <!--                        <h7>  HRMS Employee Microservice one</h7>-->
+                        <img src="/images/logo.PNG" alt="">
+                    </a>
+                    <div class="dropdown-menu dropdown-usermenu pull-right">
+                        <ul>
+                            <!-- User Email -->
+                            <!-- User Email -->
+                            <li class="dropdown-item-text p-2" style="background-color: #1e9dca;">
+                                <span style="color: white; font-weight: bold;">
+                                    Welcome, <strong> user </strong> 👋
+                                </span>
+                            </li>
+
+                            <!-- Menu Links -->
+                            <li><a class="dropdown-item" th:href="@{/profile}"><i class="fa fa-user me-2"></i> Profile</a></li>
+                            <li><a class="dropdown-item" th:href="@{/settings}"><i class="fa fa-cog me-2"></i> Settings</a></li>
+                            <li><a class="dropdown-item" th:href="@{/help}"><i class="fa fa-question-circle me-2"></i> Help</a></li>
+                            <li><hr class="dropdown-divider"></li>
+
+                            <!-- Logout -->
+                            <li>
+                                <div align="center">
+                                    <form id="logoutForm" th:action="@{/auth/logout}" method="post" style="display: none;"></form>
+                                    <a class="dropdown-item text-danger" href="#" onclick="document.getElementById('logoutForm').submit();">
+                                        <i class="fa fa-sign-out-alt me-2"></i> Logout
+                                    </a>
+                                </div>
+
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+</body>
+</html>
+
+
+<!--<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="header">
+    <header class="navbar">
+        &lt;!&ndash; Left: Menu Toggle & Title &ndash;&gt;
+        <div class="navbar-left">
+            <button id="sidebarToggle" class="menu-btn">&#9776;</button>
+            <span class="brand-title">career portal</span>
+        </div>
+
+        &lt;!&ndash; Right: Profile Dropdown &ndash;&gt;
+        <div class="navbar-right">
+            <div class="profile-dropdown">
+                <img src="/images/profile.png" alt="Profile" class="profile-avatar">
+                <div class="dropdown-content">
+                    <a href="#">Profile</a>
+                    <a href="#">Settings</a>
+                    <form th:action="@{/auth/logout}" method="post" style="margin: 0; padding: 0;">
+                        <button type="submit" style="background: none; border: none; padding: 10px; width: 100%; text-align: left; cursor: pointer;">
+                            Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </header>
+</div>
+</body>
+</html>-->

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <!-- Meta, title, CSS, favicons, etc. -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title layout:title-pattern="$LAYOUT_TITLE | $CONTENT_TITLE">Career portal</title>
+
+    <!-- Bootstrap -->
+    <link th:href="@{/vendors/bootstrap/dist/css/bootstrap.min.css}" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link th:href="@{/vendors/font-awesome/css/font-awesome.min.css}" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!--    <link th:href="@{/vendors/iCheck/skins/flat/green.css}" rel="stylesheet">-->
+    <link th:href="@{/vendors/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.min.css}" rel="stylesheet"/>
+    <!-- Custom Theme Style -->
+    <link th:href="@{/build/css/custom.min.css}" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link th:href="@{/css/custom.css}" rel="stylesheet">
+    <link th:href="@{/css/custom_1.css}" rel="stylesheet">
+    <link th:href="@{/css/custom3.css}" rel="stylesheet">
+
+
+    <!-- Include jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</head>
+
+<body class="nav-md">
+<div class="container body">
+    <div class="main_container">
+        <!-- Left sidebar -->
+        <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+        <!-- Top navigation -->
+        <div th:replace="~{fragments/header :: header}"></div>
+
+        <!-- Page content -->
+        <div class="right_col" role="main" layout:fragment="content">
+            <h1 layout:fragment="title">Page Title</h1>
+            <!-- Content will be inserted here -->
+            <div layout:fragment="content">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div th:replace="~{fragments/footer :: footer}"></div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script th:src="@{/vendors/jquery/dist/jquery.min.js}"></script>
+<script th:src="@{/vendors/bootstrap/dist/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/vendors/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js}"></script>
+<script th:src="@{/build/js/custom.min.js}"></script>
+
+<th:block layout:fragment="script"></th:block>
+
+</body>
+</html>
+
+
+
+
+
+<!--<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(title)">
+<head>
+    <title th:text="${title}">Default Title</title>
+
+    &lt;!&ndash;custom css for header, footer, sidebar&ndash;&gt;
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:fragment="layout">
+
+    &lt;!&ndash; header &ndash;&gt;
+    <div th:replace="layout/fragments/header :: header"></div>
+
+    <div class="container">
+        &lt;!&ndash; sidebar &ndash;&gt;
+        <div th:replace="layout/fragments/sidebar :: sidebar"></div>
+
+        &lt;!&ndash; main content &ndash;&gt;
+        <div class="main-content">
+            <div th:insert="~{::content}"></div>
+        </div>
+    </div>
+
+    &lt;!&ndash; footer &ndash;&gt;
+    <div th:replace="layout/fragments/footer :: footer"></div>
+</div>
+
+&lt;!&ndash;custom js for header, footer, sidebar&ndash;&gt;
+<script th:src="@{/js/scripts.js}"></script>
+</body>
+</html>-->
